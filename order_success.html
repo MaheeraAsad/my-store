@@ -1,0 +1,66 @@
+
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Order Successful</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<section class="success-section">
+
+<div class="success-box">
+
+<h1>
+🎉 Order Placed Successfully!
+</h1>
+
+<br>
+
+<h2>
+Order #{{ order_id }}
+</h2>
+
+<br>
+
+<p>
+Total:
+<strong>
+Rs. {{ total }}
+</strong>
+</p>
+
+<br>
+
+<a href="/orders">
+
+<button>
+My Orders
+</button>
+
+</a>
+
+<a href="/products">
+
+<button>
+Continue Shopping
+</button>
+
+</a>
+
+</div>
+
+</section>
+
+</body>
+
+</html>
+

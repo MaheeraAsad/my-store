@@ -1,0 +1,143 @@
+
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Manage Products</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+Admin
+</div>
+
+<div class="nav-links">
+
+<a href="/admin">
+Dashboard
+</a>
+
+<a href="/admin/products/add">
+Add Product
+</a>
+
+<a href="/logout">
+Logout
+</a>
+
+</div>
+
+</nav>
+
+<section class="admin-section">
+
+<h1>
+Manage Products
+</h1>
+
+<a href="/admin/products/add">
+
+<button>
+Add New Product
+</button>
+
+</a>
+
+<br><br>
+
+<table class="admin-table">
+
+<tr>
+
+<th>
+ID
+</th>
+
+<th>
+Name
+</th>
+
+<th>
+Category
+</th>
+
+<th>
+Price
+</th>
+
+<th>
+Stock
+</th>
+
+<th>
+Actions
+</th>
+
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+<td>
+{{ product["id"] }}
+</td>
+
+<td>
+{{ product["name"] }}
+</td>
+
+<td>
+{{ product["category"] }}
+</td>
+
+<td>
+Rs. {{ product["price"] }}
+</td>
+
+<td>
+{{ product["stock"] }}
+</td>
+
+<td>
+
+<a href="/admin/products/edit/{{ product['id'] }}">
+
+<button>
+Edit
+</button>
+
+</a>
+
+<a href="/admin/products/delete/{{ product['id'] }}">
+
+<button>
+Delete
+</button>
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</section>
+
+</body>
+
+</html>
+

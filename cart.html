@@ -1,0 +1,135 @@
+
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Cart</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+My Store
+</div>
+
+<div class="nav-links">
+
+<a href="/">Home</a>
+
+<a href="/products">Products</a>
+
+<a href="/cart">Cart 🛒</a>
+
+</div>
+
+</nav>
+
+<section class="cart-section">
+
+<h1>Your Shopping Cart</h1>
+
+{% if cart_items %}
+
+{% for item in cart_items %}
+
+<div class="cart-item">
+
+<div>
+
+<h3>
+{{ item["name"] }}
+</h3>
+
+<p>
+Rs. {{ item["price"] }}
+</p>
+
+</div>
+
+<div class="quantity">
+
+<a href="/decrease/{{ item['id'] }}">
+<button>−</button>
+</a>
+
+<strong>
+{{ item["quantity"] }}
+</strong>
+
+<a href="/increase/{{ item['id'] }}">
+<button>+</button>
+</a>
+
+</div>
+
+<strong>
+Rs. {{ item["subtotal"] }}
+</strong>
+
+<a href="/remove/{{ item['id'] }}">
+<button>
+Remove
+</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+<div class="cart-summary">
+
+<h2>
+Total: Rs. {{ total }}
+</h2>
+
+<br>
+
+<a href="/products">
+<button>
+Continue Shopping
+</button>
+</a>
+
+<a href="/checkout">
+<button>
+Checkout
+</button>
+</a>
+
+</div>
+
+{% else %}
+
+<div class="empty-cart">
+
+<h2>
+Your cart is empty 🛒
+</h2>
+
+<br>
+
+<a href="/products">
+<button>
+Start Shopping
+</button>
+</a>
+
+</div>
+
+{% endif %}
+
+</section>
+
+</body>
+
+</html>
+

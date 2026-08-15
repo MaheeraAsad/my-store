@@ -1,0 +1,145 @@
+
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+My Store Admin
+</div>
+
+<div class="nav-links">
+
+<a href="/">
+Store
+</a>
+
+<a href="/products">
+Products
+</a>
+
+<a href="/admin">
+Dashboard
+</a>
+
+<a href="/admin/products">
+Manage Products
+</a>
+
+<a href="/admin/orders">
+Manage Orders
+</a>
+
+<a href="/logout">
+Logout
+</a>
+
+</div>
+
+</nav>
+
+<section class="admin-section">
+
+<h1>
+Admin Dashboard
+</h1>
+
+<div class="admin-stats">
+
+<div class="stat-card">
+
+<h2>
+{{ product_count }}
+</h2>
+
+<p>
+Products
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>
+{{ order_count }}
+</h2>
+
+<p>
+Orders
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>
+{{ user_count }}
+</h2>
+
+<p>
+Customers
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>
+Rs. {{ revenue }}
+</h2>
+
+<p>
+Revenue
+</p>
+
+</div>
+
+</div>
+
+<div class="admin-box">
+
+<h2>
+Quick Actions
+</h2>
+
+<br>
+
+<a href="/admin/products">
+<button>
+Manage Products
+</button>
+</a>
+
+<a href="/admin/products/add">
+<button>
+Add Product
+</button>
+</a>
+
+<a href="/admin/orders">
+<button>
+Manage Orders
+</button>
+</a>
+
+</div>
+
+</section>
+
+</body>
+
+</html>
+

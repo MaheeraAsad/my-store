@@ -1,0 +1,92 @@
+
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Checkout</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<section class="checkout">
+
+<div class="checkout-box">
+
+<h1>Checkout</h1>
+
+<br>
+
+<h2>
+Order Total: Rs. {{ total }}
+</h2>
+
+<form
+method="POST"
+action="/place-order"
+>
+
+<input
+name="customer_name"
+placeholder="Full Name"
+value="{{ session.get('user_name','') }}"
+required
+>
+
+<input
+name="phone"
+placeholder="Phone Number"
+required
+>
+
+<textarea
+name="address"
+placeholder="Complete Address"
+required
+></textarea>
+
+<input
+name="city"
+placeholder="City"
+required
+>
+
+<select
+name="payment_method"
+required
+>
+
+<option value="">
+Select Payment Method
+</option>
+
+<option value="Cash on Delivery">
+Cash on Delivery
+</option>
+
+<option value="Bank Transfer">
+Bank Transfer
+</option>
+
+</select>
+
+<button>
+Place Order
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+</body>
+
+</html>
+

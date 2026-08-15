@@ -1,0 +1,82 @@
+
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>My Store</title>
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+My Store
+</div>
+
+<div class="nav-links">
+
+<a href="/">Home</a>
+
+<a href="/products">Products</a>
+
+<a href="/cart">Cart 🛒</a>
+
+{% if session.get("user_id") %}
+
+<a href="/orders">My Orders</a>
+
+{% if session.get("is_admin") %}
+
+<a href="/admin">Admin</a>
+
+{% endif %}
+
+<a href="/logout">Logout</a>
+
+{% else %}
+
+<a href="/login">Login</a>
+
+<a href="/signup">Signup</a>
+
+{% endif %}
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div>
+
+<h1>Welcome to My Store</h1>
+
+<p>Shop amazing products at great prices.</p>
+
+<a href="/products">
+
+<button>
+Shop Now
+</button>
+
+</a>
+
+</div>
+
+</section>
+
+</body>
+
+</html>
+
